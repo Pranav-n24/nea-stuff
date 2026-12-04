@@ -39,18 +39,19 @@ def generateStintLengths(laps, stints):
 
 def sortstints(subsubsequence, subsubstint): # 'SM', [34, 44]
     subsubsequence = list(subsubsequence)
-    final = [None for i in range(len(subsubstint))]
+    substintc = subsubstint.copy()
+    final = [None for i in range(len(substintc))]
     while "S" in subsubsequence:
-        numsubstint = [x for x in subsubstint if x is not None]
-        idx = subsubstint.index(min(numsubstint))
+        numsubstint = [x for x in substintc if x is not None]
+        idx = substintc.index(min(numsubstint))
         final[idx] = "S"
-        subsubstint[idx] = None
+        substintc[idx] = None
         subsubsequence[subsubsequence.index("S")] = None
     while "M" in subsubsequence:
-        numsubstint = [x for x in subsubstint if x is not None]
-        idx = subsubstint.index(min(numsubstint))
+        numsubstint = [x for x in substintc if x is not None]
+        idx = substintc.index(min(numsubstint))
         final[idx] = "M"
-        subsubstint[idx] = None
+        substintc[idx] = None
         subsubsequence[subsubsequence.index("M")] = None
     final = ["H" if x is None else x for x in final]
     return ''.join(final)
@@ -66,13 +67,14 @@ def generateCompleteStrategySequence(s, m, h, mps, track):
         stints.append(tstints)
     #shortened eg -> [[[34, 44], [35, 43], [36, 42],.....], [3 stints], [4 stints]]
     #stints -> nested list: [[2 stints], [3 stints], [4 stints]] (stint lengths) 2, 3, 4 stints: [[], [], [].......] <- stint
-    completestrategy = [[], []]
+    completestrategylist = [[], []]
     for subsequence in sequence: #subsequence eg: ['SM', 'SH', 'MM', 'MH']
         substint = stints[sequence.index(subsequence)] #eg: [2 stints] -> [[34, 44], [35, 43], [36, 42],.....], according to subsequence index
         for subsubstint in substint: #eg: [34, 44]
             for subsubsequence in subsequence: #eg: 'SM'
-                completestrategy[0].append(sortstints(subsubsequence, subsubstint))
-                completestrategy[1].append(subsubstint)
+                completestrategylist[0].append(sortstints(subsubsequence, subsubstint))
+                completestrategylist[1].append(subsubstint)
+    return(completestrategylist)
 
-x = sortstints("H", [83])
-print(x)
+x = generateCompleteStrategySequence(1, 2, 1, False, "canada")
+print(x[0][100], x[1][100])
