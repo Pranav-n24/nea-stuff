@@ -6,6 +6,7 @@ import os
 from info import getLaps, getTtLimit, getAtLimit
 from monte_carlo import isValidScSequence
 from strategy_generator import generateCompleteStrategySequence
+from optimiser import optimiseForProbabilistic
 pygame.init()
 #creating fullscreen window
 screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
@@ -161,8 +162,9 @@ et_width = error_text.get_rect().width
 #main calculation method, gonna use queue for the main loop for this
 result_queue = queue.Queue()
 def performAllCalculations(s, m, h, mps, track, track_temp, air_temp, simulation_type, starts, length): #all used variables
-    allStrategies = generateCompleteStrategySequence(s, m, h, mps, track)
-    results = 0 
+    if simulation_type == "probabilistic":
+        allStrategies = generateCompleteStrategySequence(s, m, h, mps, track)
+        tempfinal = optimiseForProbabilistic(track, track_temp, air_temp, starts, length, allStrategies)
     #the rest of the calculation code
     return None #many many variables
 calculation_started = False

@@ -1,4 +1,5 @@
 from info import getLaps
+import random
 #user input
 def makeScLaps(start, length):
     SClaps = []
@@ -20,6 +21,9 @@ def isValidScSequence(start, length, track):
     if min(SClaps) >= 1 and max(SClaps) <= lim and len(SClaps) == len(set(SClaps)):
         return True
     return False
+#making random safety car events
+def generateRandomScEvents(track):
+    pass
 #not a user input
 def isValidPitSequence(laps, ncomp, track):
     lim = getLaps(track)
