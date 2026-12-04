@@ -67,14 +67,17 @@ def generateCompleteStrategySequence(s, m, h, mps, track):
         stints.append(tstints)
     #shortened eg -> [[[34, 44], [35, 43], [36, 42],.....], [3 stints], [4 stints]]
     #stints -> nested list: [[2 stints], [3 stints], [4 stints]] (stint lengths) 2, 3, 4 stints: [[], [], [].......] <- stint
-    completestrategylist = [[], []]
+    completestrategylist = [[], [], []]
     for subsequence in sequence: #subsequence eg: ['SM', 'SH', 'MM', 'MH']
         substint = stints[sequence.index(subsequence)] #eg: [2 stints] -> [[34, 44], [35, 43], [36, 42],.....], according to subsequence index
         for subsubstint in substint: #eg: [34, 44]
             for subsubsequence in subsequence: #eg: 'SM'
                 completestrategylist[0].append(sortstints(subsubsequence, subsubstint))
                 completestrategylist[1].append(subsubstint)
+    for i in range(len(completestrategylist[0])):
+        completestrategylist[2].append(i+1)
     return(completestrategylist)
 
 x = generateCompleteStrategySequence(1, 2, 1, False, "canada")
-print(x[0][100], x[1][100])
+for i in range(100):
+    print(x[0][i], x[1][i], x[2][i])
