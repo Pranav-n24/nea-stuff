@@ -37,6 +37,24 @@ def generateStintLengths(laps, stints):
         strategies.append(stint_lengths)
     return strategies
 
+def sortstints(subsubsequence, subsubstint): # 'SM', [34, 44]
+    subsubsequence = list(subsubsequence)
+    final = [None for i in range(len(subsubstint))]
+    while "S" in subsubsequence:
+        numsubstint = [x for x in subsubstint if x is not None]
+        idx = subsubstint.index(min(numsubstint))
+        final[idx] = "S"
+        subsubstint[idx] = None
+        subsubsequence[subsubsequence.index("S")] = None
+    while "M" in subsubsequence:
+        numsubstint = [x for x in subsubstint if x is not None]
+        idx = subsubstint.index(min(numsubstint))
+        final[idx] = "M"
+        subsubstint[idx] = None
+        subsubsequence[subsubsequence.index("M")] = None
+    final = ["H" if x is None else x for x in final]
+    return ''.join(final)
+ 
 def generateCompleteStrategySequence(s, m, h, mps, track): 
     laps = getLaps(track)
     sequence = generateLegalSequence(s, m, h, mps) #eg: [['SM', 'SH', 'MM', 'MH'], ['SMM', 'SMH', 'MMH'], ['SMMH']]
@@ -48,5 +66,13 @@ def generateCompleteStrategySequence(s, m, h, mps, track):
         stints.append(tstints)
     #shortened eg -> [[[34, 44], [35, 43], [36, 42],.....], [3 stints], [4 stints]]
     #stints -> nested list: [[2 stints], [3 stints], [4 stints]] (stint lengths) 2, 3, 4 stints: [[], [], [].......] <- stint
-    completestrategy = []
-    
+    completestrategy = [[], []]
+    for subsequence in sequence: #subsequence eg: ['SM', 'SH', 'MM', 'MH']
+        substint = stints[sequence.index(subsequence)] #eg: [2 stints] -> [[34, 44], [35, 43], [36, 42],.....], according to subsequence index
+        for subsubstint in substint: #eg: [34, 44]
+            for subsubsequence in subsequence: #eg: 'SM'
+                completestrategy[0].append(sortstints(subsubsequence, subsubstint))
+                completestrategy[1].append(subsubstint)
+
+x = sortstints("H", [83])
+print(x)
