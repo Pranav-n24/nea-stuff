@@ -77,7 +77,3 @@ def generateCompleteStrategySequence(s, m, h, mps, track):
     for i in range(len(completestrategylist[0])):
         completestrategylist[2].append(i+1)
     return(completestrategylist)
-
-x = generateCompleteStrategySequence(1, 2, 1, False, "canada")
-for i in range(100):
-    print(x[0][i], x[1][i], x[2][i])

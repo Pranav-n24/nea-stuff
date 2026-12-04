@@ -160,7 +160,7 @@ error_text = font.render("Invalid input(s). Try again", False, (255, 100, 100))
 et_width = error_text.get_rect().width
 #main calculation method, gonna use queue for the main loop for this
 result_queue = queue.Queue()
-def performAllCalculations(s, m, h, mps, track, track_temp, air_temp, simulation_type, starts, length): #all used variables, st probably wont get used
+def performAllCalculations(s, m, h, mps, track, track_temp, air_temp, simulation_type, starts, length): #all used variables
     allStrategies = generateCompleteStrategySequence(s, m, h, mps, track)
     results = 0 
     #the rest of the calculation code
@@ -469,7 +469,7 @@ while True:
         h_box.draw(screen)
         #SC related
         screen.blit(sc_text, (margin_x, margin_y+(th9)+260))
-        if simulation_type == "deterministic":
+        if simulation_type == "probabilistic":
             if sc1_box is None:
                 sc1_box = InputBox(margin_x, margin_y+(th10 := text_height*10)+280, 320, 60, font)
             sc1_box.draw(screen)

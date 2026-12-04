@@ -1,11 +1,6 @@
 from info import getLaps
 #user input
-def isValidScSequence(start, length, track):
-    start = list(map(int, start.split()))
-    length = list(map(int, length.split()))
-    if len(start) != len(length):
-        return False
-    lim = getLaps(track)
+def makeScLaps(start, length):
     SClaps = []
     for i in range(len(start)):
         st = start[i]
@@ -13,6 +8,15 @@ def isValidScSequence(start, length, track):
         for j in range(ln):
             SClaps.append(st)
             st += 1
+    return SClaps
+#same thing
+def isValidScSequence(start, length, track):
+    start = list(map(int, start.split()))
+    length = list(map(int, length.split()))
+    if len(start) != len(length):
+        return False
+    lim = getLaps(track)
+    SClaps = makeScLaps(start, length)
     if min(SClaps) >= 1 and max(SClaps) <= lim and len(SClaps) == len(set(SClaps)):
         return True
     return False
