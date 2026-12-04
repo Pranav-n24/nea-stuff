@@ -164,7 +164,7 @@ result_queue = queue.Queue()
 def performAllCalculations(s, m, h, mps, track, track_temp, air_temp, simulation_type, starts, length): #all used variables
     if simulation_type == "probabilistic":
         allStrategies = generateCompleteStrategySequence(s, m, h, mps, track)
-        tempfinal = optimiseForProbabilistic(track, track_temp, air_temp, starts, length, allStrategies)
+        tempfinal = optimiseForProbabilistic(track, track_temp, air_temp, allStrategies)
     #the rest of the calculation code
     return None #many many variables
 calculation_started = False

@@ -23,10 +23,28 @@ def isValidScSequence(start, length, track):
     return False
 #making random safety car events
 def generateRandomScEvents(track):
-    pass
+    lim = getLaps(track)
+    i = 0
+    events = []
+    while i < 50:
+        start = []
+        length = []
+        n = random.randint(1, 6)
+        for x in range(n):
+            start.append(random.randint(1, lim))
+            length.append(random.randint(2, 3))
+        if isValidScSequence(' '.join(list(map(str, start))), ' '.join(list(map(str, length))), track):
+            events.append(makeScLaps(start, length))
+            i += 1
+    return events
+
 #not a user input
 def isValidPitSequence(laps, ncomp, track):
     lim = getLaps(track)
     if min(laps) > 1 and max(laps) <= lim and len(laps) <= ncomp-1 and len(laps) == len(set(laps)):
         return True
     return False
+
+x = generateRandomScEvents("monaco")
+for i in x:
+    print(i)
