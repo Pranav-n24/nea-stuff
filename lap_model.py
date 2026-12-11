@@ -5,9 +5,9 @@ from info import getStopLoss, getLaps, getStopTime
 def predictBaseLapTime(track, air_temp, surface_temp, compound, tyre_life):
     return 0
 #final lap time
-def getFinalLapTime(inp_track, inp_at, inp_st, inp_compound, inp_tl, pit_lap, simulation_type):
+def getFinalLapTime(inp_track, inp_at, inp_st, inp_compound, inp_tl, pit_lap, simulation_type, sc_lap):
     base_time = predictBaseLapTime(inp_track, inp_at, inp_st, inp_compound, inp_tl)
-    if pit_lap:
+    if pit_lap and not sc_lap:
         base_time += getStopLoss(inp_track)
         base_time += getStopTime(simulation_type)
     return base_time
@@ -76,4 +76,3 @@ def getFinalLapTime(inp_track, inp_at, inp_st, inp_compound, inp_tl, pit_lap, si
 #        dataset.to_excel(r"C:\Users\geniu\Desktop\Pranav\Coding\NEA\non-code\VerDriverData.xlsx", index = False, sheet_name = "Lap Data")
 #    print(f"Data has been successfuly saved to excel")
 #none of the 3 methods above need to be used again
-#base time predictor

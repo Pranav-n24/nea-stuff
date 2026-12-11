@@ -44,7 +44,3 @@ def isValidPitSequence(laps, ncomp, track):
     if min(laps) > 1 and max(laps) <= lim and len(laps) <= ncomp-1 and len(laps) == len(set(laps)):
         return True
     return False
-
-x = generateRandomScEvents("monaco")
-for i in x:
-    print(i)
